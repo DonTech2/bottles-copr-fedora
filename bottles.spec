@@ -54,7 +54,7 @@ Requires:       python3-patool
 Requires:       ImageMagick
 Requires:       xdpyinfo
 
-# Bottles è un'app GTK/GNOME, non ha senso su architetture non-x86
+# Bottles is a GTK app, run only on arch-x86
 ExclusiveArch:  x86_64
 
 %description
@@ -66,6 +66,8 @@ and integrations to help you manage and optimize your applications.
 %prep
 # Extract the tarball. The name of the generate folder from GitHub is Bottles-VERSION.
 %autosetup -n Bottles-%{version}
+# Remove check Flatpak-only (che impedisce la build RPM)
+sed -i "/error('file does not exist')/d" bottles/frontend/meson.build
 
 %build
 %meson
